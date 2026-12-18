@@ -5,7 +5,7 @@
 The model starts from a femur made of **isotropic** trabecular bone (E = 300 MPa everywhere). An automated **ANSYS ↔ Python** loop then lets the bone *remodel* under daily loads. In every iteration, each element's material axes turn towards its principal stress directions and its moduli E₁, E₂, E₃ are updated. The loop stops at a converged **orthotropic** bone whose stiff direction follows the real load path (Wolff's law).
 
 <p align="center">
-  <img src="results/01_orthotropic_direction_a1.png" width="560" alt="Main material direction a1 coloured by E1"/>
+  <img src="results/Graphs/5_direction_a1_MAIN_RESULT.png" width="560" alt="Main material direction a1 coloured by E1"/>
   <br><em>Main result: predicted principal material direction a₁ (lines), coloured by E₁. The stiff direction runs <b>head → neck → calcar → shaft</b>, like the principal compressive trabeculae of a real femur.</em>
 </p>
 
@@ -24,25 +24,25 @@ The model starts from a femur made of **isotropic** trabecular bone (E = 300 MPa
 
 **Stiffness grows only where the load flows**
 
-<p align="center"><img src="results/02_moduli_map_section.png" width="900" alt="Moduli map on coronal section"/></p>
+<p align="center"><img src="results/Graphs/08_moduli_map_section.png" width="900" alt="Moduli map on coronal section"/></p>
 
 *Coronal section: E₁ at iteration 1 (uniform) vs iteration 38. Stiff bone (>1400 MPa) forms in the femoral head, the medial neck (calcar) and the shaft. The greater trochanter carries less load and stays softer. E₃ (transverse) stays low almost everywhere.*
 
 **The load concentrates along the stiffened path**
 
-<p align="center"><img src="results/03_load_path_sigma3.png" width="900" alt="Sigma3 iteration 1 vs 38"/></p>
+<p align="center"><img src="results/Graphs/6_sigma3_load_path.png" width="900" alt="Sigma3 iteration 1 vs 38"/></p>
 
 *Compressive principal stress σ₃ (load case 1): spread out in the isotropic start, then concentrated in one band head → calcar → shaft at convergence.*
 
 **Isotropic → orthotropic, and convergence**
 
 <p align="center">
-  <img src="results/04_mean_moduli.png" width="440" alt="Mean moduli vs iteration"/>
-  <img src="results/05_convergence_relative_change.png" width="440" alt="Convergence criterion"/>
+  <img src="results/Graphs/4_mean_moduli.png" width="440" alt="Mean moduli vs iteration"/>
+  <img src="results/Graphs/02_relative_change_percent.png" width="440" alt="Convergence criterion"/>
 </p>
 <p align="center">
-  <img src="results/06_axis_rotation.png" width="440" alt="Axis rotation vs iteration"/>
-  <img src="results/07_compare_experimental.png" width="440" alt="Comparison with experimental relations"/>
+  <img src="results/Graphs/3_axis_rotation.png" width="440" alt="Axis rotation vs iteration"/>
+  <img src="results/Graphs/7_compare_experimental.png" width="440" alt="Comparison with experimental relations"/>
 </p>
 
 - **Mean moduli:** all three start at 300 MPa and split apart. E₁ grows about 3×, while E₃ drops towards the 20 MPa lower limit.
@@ -67,9 +67,15 @@ CT scan ──► 3D Slicer (segmentation) ──► STL ──► ANSYS mesh (7
                    repeat until ΔE < 1 % and rotation < 1°
 ```
 
+<p align="center"><img src="results/ANSYS_plot_output/plot_figs3005.png" width="520" alt="ANSYS element solution E1"/>
+<br><em>Native ANSYS post-processing inside the loop: directional modulus E₁ written back as element data (early run, iteration 3).</em></p>
+
 Remodelling constants (ψ₀ = 0.01, c = 5 GPa, m = 4, s = 0.1, Δt = 1 day, E_min = 20 MPa) follow the reference strain-energy-based formulation, so the results can be compared directly.
 
 ## ⚠️ Limitations and next steps
+
+<p align="center"><img src="results/Graphs/06_anisotropy_and_limits.png" width="760" alt="Anisotropy ratio and elements at limits"/></p>
+
 - The 1 % criterion is met, but E₁ still rises by about 1 % per iteration and peak stresses are still growing slowly. A stricter limit (0.5 %) and more iterations are planned.
 - 83 % of elements reach the E₃ = 20 MPa lower limit, so the transverse moduli are under-predicted. A sensitivity study on the limits and constants is next.
 - Phase 2: a Python framework to predict orthotropic directions directly from FEM-derived data.
